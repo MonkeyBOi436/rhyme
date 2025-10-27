@@ -16,3 +16,4 @@ use crate::modules::grid::draw_grid;
 pub mod label;
 pub mod still_image;
 pub mod text_button;
+ pub mod preload_image;

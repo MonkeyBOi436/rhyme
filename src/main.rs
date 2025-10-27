@@ -14,7 +14,8 @@ use crate::modules::label::Label;
 
 use crate::modules::text_button::TextButton;
 
-
+ use crate::modules::preload_image::TextureManager;
+    use crate::modules::preload_image::LoadingScreenOptions;
 use crate::modules::still_image::StillImage;
 
 /// Set up window settings before the app runs
@@ -33,7 +34,9 @@ fn window_conf() -> Conf {
 
 #[macroquad::main(window_conf)]
 async fn main() {
-    
+     let tm = TextureManager::new();
+ tm.preload_with_loading_screen(&["assets/black.png","assets/mouse.png","assets/monkey_five.png"], None).await;
+
 let mut lbl_rhyme = Label::new("", 50.0, 160.0, 30);
 
 let mut lbl_head = Label::new("Click a button for a Nursery Rhyme", 150.0, 50.0, 50);
@@ -114,7 +117,7 @@ One for the master,
 one for the dame,
 One for the little boy who lives down the lane
 ");
-img.set_image("assets/black.png").await;
+img.set_preload(tm.get_preload("assets/black.png").unwrap());
 }
 
 if btn_monkey.click() {
@@ -123,7 +126,7 @@ One fell down and bumped his head,
 Mama called the doctor and the doctor said,
 No more monkeys jumping on the bed!
 ");
-img.set_image("assets/monkey_five.png").await;
+img.set_preload(tm.get_preload("assets/monkey_five.png").unwrap());
 }
 
 if btn_tock.click() {
@@ -133,7 +136,7 @@ The clock struck 1
 The mouse ran down
 Hickory dickory dock!
 ");
-img.set_image("assets/mouse.png").await;
+img.set_preload(tm.get_preload("assets/mouse.png").unwrap());
 }
 
 if btn_exit.click() {
